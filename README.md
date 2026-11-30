@@ -176,7 +176,7 @@ copy .env.example .env    # then set SBI_DATA_DIR to your dataset folder
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 ```
 
-API docs: http://127.0.0.1:8000/docs · health: http://127.0.0.1:8000/api/v1/health.
+API docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) · health: [http://127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health).
 The first start reads the CSVs (about 20–35 s) and writes the Parquet cache; later starts load it
 in under a second. `python -m app.data.build_cache [--force]` pre-builds or rebuilds it.
 
