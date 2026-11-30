@@ -293,9 +293,10 @@ tie-break. Unknown parameters and out-of-range values return `422`; too many req
 ## Testing
 
 ```powershell
-cd backend;  .venv\Scripts\python -m pytest; .venv\Scripts\python -m ruff check .; .venv\Scripts\python -m ruff format --check .
-cd frontend; npm test; npm run lint; npm run typecheck; npm run build
-bash scripts/check-tracked-files.sh
+# from the repository root
+cd backend;   .venv\Scripts\python -m pytest; .venv\Scripts\python -m ruff check .; .venv\Scripts\python -m ruff format --check .
+cd ..\frontend; npm test; npm run lint; npm run typecheck; npm run build
+cd ..;        bash scripts/check-tracked-files.sh
 ```
 
 - **Backend:** pytest over small synthetic fixtures with hand-counted expected values, an
