@@ -122,7 +122,7 @@ flowchart LR
 - **Frontend** (`frontend/src`): App Router pages render on the server from the URL state; the
   browser never calls the API directly. Client components handle interaction and update the URL.
 
-```
+```text
 backend/
   app/            api/ core/ (settings, rate limiting) data/ schemas/ services/ sentiment/ main.py
   scripts/        benchmark, real-data validation, synthetic dataset generator
