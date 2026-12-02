@@ -249,6 +249,8 @@ cd backend
 .venv\Scripts\python -m app.sentiment.cli insights --max-cost 0.50 --yes         # optional AI insights
 ```
 
+On macOS or Linux, use `.venv/bin/python` in place of `.venv\Scripts\python`.
+
 - **Cost control:** a run needs `--yes` and a `--max-cost` at or above the upper estimate, and it
   stops before any batch chunk that could cross the ceiling. Estimates use the free token-counting
   endpoint; after a run they use the measured output tokens. Prices for the estimate live in
@@ -310,6 +312,14 @@ tie-break. Unknown parameters and out-of-range values return `422`; too many req
 cd backend;   .venv\Scripts\python -m pytest; .venv\Scripts\python -m ruff check .; .venv\Scripts\python -m ruff format --check .
 cd ..\frontend; npm test; npm run lint; npm run typecheck; npm run build
 cd ..;        bash scripts/check-tracked-files.sh
+```
+
+On macOS or Linux:
+
+```bash
+(cd backend && .venv/bin/python -m pytest && .venv/bin/python -m ruff check . && .venv/bin/python -m ruff format --check .)
+(cd frontend && npm test && npm run lint && npm run typecheck && npm run build)
+bash scripts/check-tracked-files.sh
 ```
 
 - **Backend:** pytest over small synthetic fixtures with hand-counted expected values, an
