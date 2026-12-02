@@ -305,8 +305,8 @@ cd ..;        bash scripts/check-tracked-files.sh
   sentiment tests against a fake batch backend (no test calls the Anthropic API).
 - **Frontend:** Vitest + Testing Library for URL-state parsing and validation, components,
   filters, drill-down links, pagination and accessibility details.
-- **CI:** every pull request runs the safety check, backend lint/format/tests/`pip-audit` and
-  frontend lint/typecheck/tests/build.
+- **CI:** every pull request and every push to `main` runs the safety check, backend
+  lint/format/tests/`pip-audit` (Python 3.14) and frontend lint/typecheck/tests/build (Node.js 24).
 - **Real data (local only):** `python -m scripts.validate_against_csv` compares the API with the
   oracle on the real files; `SBI_VALIDATE_REAL_DATA=1 pytest tests/test_realdata.py`.
 
