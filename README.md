@@ -163,8 +163,8 @@ Data rules applied throughout:
 ## Installation
 
 Prerequisites: Python 3.12+, Node.js 24+, npm, and the dataset folder (`product_info.csv` and
-`reviews_*.csv`) **outside** the repository. Commands below are for Windows PowerShell; on macOS
-or Linux use `.venv/bin/python` and `cp`.
+`reviews_*.csv`) **outside** the repository. Commands below are for Windows PowerShell; the
+macOS / Linux equivalents follow each block.
 
 **Backend**
 
@@ -176,6 +176,16 @@ copy .env.example .env    # then set SBI_DATA_DIR to your dataset folder
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
 ```
 
+On macOS or Linux:
+
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+cp .env.example .env      # then set SBI_DATA_DIR to your dataset folder
+.venv/bin/python -m uvicorn app.main:app --reload --port 8000
+```
+
 API docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) · health: [http://127.0.0.1:8000/api/v1/health](http://127.0.0.1:8000/api/v1/health).
 The first start reads the CSVs (about 20–35 s) and writes the Parquet cache; later starts load it
 in under a second. `python -m app.data.build_cache [--force]` pre-builds or rebuilds it.
@@ -184,10 +194,12 @@ in under a second. `python -m app.data.build_cache [--force]` pre-builds or rebu
 
 ```powershell
 cd frontend
-npm install
+npm ci
 copy .env.example .env.local
 npm run dev               # http://localhost:3001
 ```
+
+On macOS or Linux, replace `copy` with `cp`.
 
 Production: `npm run build` and `npm start`; run the API with `SBI_ENVIRONMENT=production`.
 
