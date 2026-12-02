@@ -184,7 +184,7 @@ in under a second. `python -m app.data.build_cache [--force]` pre-builds or rebu
 
 ```powershell
 cd frontend
-npm install
+npm ci
 copy .env.example .env.local
 npm run dev               # http://localhost:3001
 ```
