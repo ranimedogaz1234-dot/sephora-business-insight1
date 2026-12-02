@@ -123,6 +123,7 @@ flowchart LR
   browser never calls the API directly. Client components handle interaction and update the URL.
 
 ```text
+.github/workflows/ CI pipeline (ci.yml)
 backend/
   app/            api/ core/ (settings, rate limiting) data/ schemas/ services/ sentiment/ main.py
   scripts/        benchmark, real-data validation, synthetic dataset generator
