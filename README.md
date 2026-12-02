@@ -89,7 +89,7 @@ grey midpoint; status and identity are never shown by colour alone.
 | Layer | Technology |
 | --- | --- |
 | Frontend | Next.js 16 (App Router, server components), React 19, TypeScript, Tailwind CSS 4, Recharts 3, lucide-react |
-| Backend | Python 3.12+, FastAPI, Pydantic 2, Pandas 3, NumPy, PyArrow (Parquet cache), SQLite (sentiment labels) |
+| Backend | Python 3.12+, FastAPI 0.163 on Uvicorn, Pydantic 2, Pandas 3, NumPy, PyArrow 26 (Parquet cache), SQLite (sentiment labels) |
 | AI | Anthropic Python SDK, Claude Message Batches API with structured JSON output |
 | Data | Six CSV files as the single source of truth (no database server) |
 | Quality | pytest, ruff, Vitest + Testing Library, ESLint, TypeScript, pip-audit, npm audit; browser checks with Playwright during development (not part of CI) |
