@@ -236,6 +236,8 @@ cd backend
 .venv\Scripts\python -m app.sentiment.cli insights --max-cost 0.50 --yes         # optional AI insights
 ```
 
+On macOS or Linux, use `.venv/bin/python` in place of `.venv\Scripts\python`.
+
 - **Cost control:** a run needs `--yes` and a `--max-cost` at or above the upper estimate, and it
   stops before any batch chunk that could cross the ceiling. Estimates use the free token-counting
   endpoint; after a run they use the measured output tokens. Prices for the estimate live in
