@@ -299,6 +299,14 @@ cd ..\frontend; npm test; npm run lint; npm run typecheck; npm run build
 cd ..;        bash scripts/check-tracked-files.sh
 ```
 
+On macOS or Linux:
+
+```bash
+(cd backend && .venv/bin/python -m pytest && .venv/bin/python -m ruff check . && .venv/bin/python -m ruff format --check .)
+(cd frontend && npm test && npm run lint && npm run typecheck && npm run build)
+bash scripts/check-tracked-files.sh
+```
+
 - **Backend:** pytest over small synthetic fixtures with hand-counted expected values, an
   independent `csv`-module oracle, endpoint, validation and security tests, rate-limit tests, and
   sentiment tests against a fake batch backend (no test calls the Anthropic API).
