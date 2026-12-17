@@ -12,7 +12,7 @@ backend and a server-rendered Next.js frontend.
 > [Benchmarking](#benchmarking-at-full-scale)). The original Sephora data is private and is never
 > committed or shown here.
 
-## Contents
+## Contents 
 
 - [Business problem](#business-problem)
 - [Features](#features)
