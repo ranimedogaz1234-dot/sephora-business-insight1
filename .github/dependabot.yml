@@ -1,22 +1,33 @@
 # Weekly grouped updates, so the dependency audits in CI do not start failing on advisories
-# that already have a compatible fix. Major versions arrive as separate pull requests.
+# that already have a compatible fix. Major versions are ignored:
+# upgrade those by hand, or remove an `ignore` block to be offered them again.
+# `ignore` with `update-types` does not affect security updates.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       frontend:
         update-types: [minor, patch]
   - package-ecosystem: pip
     directory: /backend
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       backend:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       actions:
         update-types: [minor, patch]
