@@ -93,7 +93,7 @@ grey midpoint; status and identity are never shown by colour alone.
 | AI | Anthropic Python SDK, Claude Message Batches API with structured JSON output |
 | Data | Six CSV files as the single source of truth (no database server) |
 | Quality | pytest, ruff, Vitest + Testing Library, ESLint, TypeScript, pip-audit, npm audit; browser checks with Playwright during development (not part of CI) |
-| CI | GitHub Actions: repository safety check, backend lint + format + tests + audit, frontend lint + typecheck + tests + build |
+| CI | GitHub Actions: repository safety check, backend lint + format + tests + audit, frontend lint + typecheck + tests + build + audit |
 
 ## Architecture
 
@@ -328,7 +328,7 @@ bash scripts/check-tracked-files.sh
 - **Frontend:** Vitest + Testing Library for URL-state parsing and validation, components,
   filters, drill-down links, pagination and accessibility details.
 - **CI:** every pull request and every push to `main` runs the safety check, backend
-  lint/format/tests/`pip-audit` (Python 3.14) and frontend lint/typecheck/tests/build (Node.js 24).
+  lint/format/tests/`pip-audit` (Python 3.14) and frontend lint/typecheck/tests/build/`npm audit` (Node.js 24).
 - **Real data (local only):** `python -m scripts.validate_against_csv` compares the API with the
   oracle on the real files; `SBI_VALIDATE_REAL_DATA=1 pytest tests/test_realdata.py`.
 
